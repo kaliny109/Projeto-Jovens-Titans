@@ -1,0 +1,87 @@
+body {
+  font-family: Arial, sans-serif;/* Define a fonte padrão do site */ 
+  margin: 0;                        /* Remove a margem padrão do body */
+  padding: 20px;                    /* Espaçamento interno no body */
+  background-color: #f2f2f2;        /* Cor de fundo cinza claro */
+}
+
+@font-face {
+    font-family: 'Splatch';
+    src: url(Splatch.ttf);
+}
+
+h1 {
+  font-family: Splatch;
+  text-align: center;               /* Centraliza o título */
+  margin-bottom: 30px;              /* Espaço abaixo do título */
+}
+
+/* Container que organiza todos os cards */
+.container {
+  display: flex;                    /* Usa flexbox para organizar os cards */
+  flex-wrap: wrap;                  /* Permite que os cards quebrem linha */
+  justify-content: center;          /* Centraliza os cards no container */
+  gap: 20px;                        /* Espaço entre os cards */
+}
+
+/* Card individual (estrutura externa) */
+.card {
+  width: 180px;                     /* Largura do card */
+  height: 240px;                    /* Altura do card */
+  perspective: 1000px; 
+  padding: 40px;             /* Dá a sensação de profundidade 3D */
+}
+
+/* Parte interna do card que gira */
+.card-inner {
+  position: relative;               /* Necessário para posicionar front/back */
+  width: 100%;                      /* Ocupa toda a largura do card */
+  height: 100%;                     /* Ocupa toda a altura do card */
+  text-align: center;               /* Centraliza o texto dentro */
+  transition: transform 0.8s;       /* Animação suave da rotação */
+  transform-style: preserve-3d;     /* Mantém os elementos em 3D ao girar */
+  cursor: pointer;                  /* Muda o cursor para indicar ação */
+}
+
+/* Quando o card é clicado, o interior gira 180 graus no eixo Y */
+.card:active .card-inner {
+  transform: rotateY(180deg);       /* Faz o flip (giro) horizontal */
+}
+
+/* Configuração das duas faces do card */
+.card-front, .card-back {
+  position: absolute;               /* Ficam sobrepostas dentro do card */
+  width: 120%;                      /* Cada face ocupa 100% da largura */
+  height: 120%;                     /* Cada face ocupa 100% da altura */
+  backface-visibility: hidden;      /* Esconde a face que está virada */
+  border-radius: 12px;              /* Bordas arredondadas */
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2); /* Sombra suave */
+  background: white;                 /* Fundo branco padrão */
+  padding: 15px;                     /* Espaçamento interno */
+  display: flex;                     /* Flexbox para centralizar conteúdo */
+  flex-direction: column;            /* Coloca elementos em coluna */
+  justify-content: center;           /* Centraliza verticalmente */
+  align-items: center;               /* Centraliza horizontalmente */
+}
+
+/* Estilo da frente do card */
+.card-front img {
+  width: 220px;                      /* Largura da imagem */
+  height: 120px;                     /* Altura da imagem */
+  object-fit: contain;               /* Mantém a proporção da imagem */
+}
+
+.card-front h3 {
+  margin: 10px 0 0 0;                /* Espaço acima do título */
+}
+
+/* Estilo da parte de trás do card */
+.card-back {
+  transform: rotateY(180deg);        /* Verso começa já invertido */
+  background: #f2f2f2;               /* Fundo diferente para diferenciar */
+}
+
+.card-back img {
+  width: 230px;                      /* Largura da imagem de trás */
+  height: 300px;                     /* Altura da imagem de trás */
+}
