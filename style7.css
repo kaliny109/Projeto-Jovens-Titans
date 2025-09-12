@@ -24,7 +24,6 @@ h1 {
   gap: 20px;                        /* Espaço entre os cards */
 }
 
-/* Card individual (estrutura externa) */
 .card {
   width: 180px;                     /* Largura do card */
   height: 240px;                    /* Altura do card */
